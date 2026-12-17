@@ -1,4 +1,15 @@
 {
+  "gemini-live-1": {
+    "date": "2026-12-14",
+    "source": "Freefall 8fc22dd, src/freefall/live/base.py (cites research/08-pricing.md, paid tier)",
+    "usd_per_million_tokens": {
+      "in_text": 0.75,
+      "in_audio": 3.0,
+      "in_image": 1.0,
+      "out_text": 4.5,
+      "out_audio": 12.0
+    }
+  },
   "gemini-4-live": {
     "date": "2026-12-14",
     "source": "Freefall e369e3e, src/freefall/live/base.py (cites research/08-pricing.md, paid tier)",
@@ -8,6 +19,17 @@
       "in_image": 1.0,
       "out_text": 4.5,
       "out_audio": 12.0
+    }
+  },
+  "gemini-live-duplex-1": {
+    "date": "2026-12-14",
+    "source": "Freefall 8fc22dd, src/freefall/live/base.py (cites research/08-pricing.md, paid tier)",
+    "usd_per_million_tokens": {
+      "in_text": 1.5,
+      "in_audio": 0,
+      "in_image": 0,
+      "out_text": 7.5,
+      "out_audio": 0
     }
   },
   "gpt-realtime-2.1": {

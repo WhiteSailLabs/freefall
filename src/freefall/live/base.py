@@ -14,6 +14,9 @@ from typing import Any, AsyncIterator, Protocol, Sequence
 from ..pricing import PRICES as PRICES
 from ..types import Frame, ToolSpec
 
+# $ per session minute for models billed by time (paid tier, 2026-12-17):
+# gemini-live-duplex-1 is $0.09 audio + $0.015 for 1 fps video.
+PER_MINUTE: dict[str, float] = {"gemini-live-duplex-1": 0.105}
 DECISIONS_PER_M_INPUT = 0.10  # OpenAI Decisions API, output free
 STT_PER_MIN = {"gpt-4o-mini-transcribe": 0.003, "gpt-4o-transcribe": 0.006}
 
@@ -65,6 +68,8 @@ class LiveBackend(Protocol):
     name: str  # "gemini-live:gemini-4-live"
     model: str
     max_fps: float  # frames per second the provider accepts
+    # Optional `burst_fps`: changed frames per second for `LiveAgent.burst_s`
+    # after an act (default max_fps); never above what the provider accepts.
     audio_rate: int  # PCM16 sample rate the provider wants (we resample if needed)
     prefers_crops: bool  # each image is a separate, costly item: send changed regions
 
